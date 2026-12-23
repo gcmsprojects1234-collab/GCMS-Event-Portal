@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block content %}<div class="form-wrap"><h2>Event Report Submission</h2><p class="text-muted">{{ event.event_name }} · {{ event.event_no }}</p><div class="alert alert-info">Application details are already linked to this Event Number. Complete the report sections below.</div>
+<form method="post" enctype="multipart/form-data" class="card p-4 shadow-sm"><div class="row g-3">
+<div class="col-12"><label class="form-label">Topic / Subject of the Activity</label><textarea class="form-control" name="topic" rows="2">{{ report.topic if report else '' }}</textarea></div>
+<div class="col-md-6"><label class="form-label">Guest Name (if applicable)</label><input class="form-control" name="guest_name" value="{{ report.guest_name if report else '' }}" placeholder="N.A."></div>
+<div class="col-md-6"><label class="form-label">Guest Profile</label><input class="form-control" name="guest_profile" value="{{ report.guest_profile if report else '' }}" placeholder="N.A."></div>
+<div class="col-12"><label class="form-label">Objectives</label><textarea class="form-control" name="objectives" rows="5">{{ report.objectives if report else '' }}</textarea></div>
+<div class="col-12"><label class="form-label">Methodology of Execution</label><textarea class="form-control" name="methodology" rows="4">{{ report.methodology if report else '' }}</textarea></div>
+<div class="col-12"><label class="form-label">Outcomes of the Activity</label><textarea class="form-control" name="outcomes" rows="5">{{ report.outcomes if report else '' }}</textarea></div>
+<div class="col-md-4"><label class="form-label">Actual Participants</label><input class="form-control" type="number" min="0" name="actual_participants" value="{{ report.actual_participants if report else event.expected_participants }}"></div>
+<div class="col-md-4"><label class="form-label">Feedback: Good</label><input class="form-control" type="number" min="0" name="feedback_good" value="{{ report.feedback_good if report else 0 }}"></div>
+<div class="col-md-4"><label class="form-label">Feedback: Satisfactory</label><input class="form-control" type="number" min="0" name="feedback_satisfactory" value="{{ report.feedback_satisfactory if report else 0 }}"></div>
+<div class="col-md-4"><label class="form-label">Feedback: Average</label><input class="form-control" type="number" min="0" name="feedback_average" value="{{ report.feedback_average if report else 0 }}"></div>
+<div class="col-md-6"><label class="form-label">Students' Notice (PDF/Image)</label><input class="form-control" type="file" name="notice" accept=".pdf,.png,.jpg,.jpeg"></div>
+<div class="col-md-6"><label class="form-label">Students' Attendance (PDF/Image)</label><input class="form-control" type="file" name="attendance" accept=".pdf,.png,.jpg,.jpeg"></div>
+<div class="col-12"><label class="form-label">Event Photographs (multiple)</label><input class="form-control" type="file" name="photos" multiple accept=".png,.jpg,.jpeg"></div>
+</div><button class="btn btn-primary mt-4">Save Report Details</button></form></div>{% endblock %}
